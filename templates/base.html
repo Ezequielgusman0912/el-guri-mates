@@ -12,7 +12,13 @@
 <link rel="icon" type="image/png" href="{% static 'img/logo-square.png' %}">
 </head>
 <body>
+<div class="holiday-banner">
+  <span aria-hidden="true">✦</span> Navidad en El Guri · Regalos para compartir <span aria-hidden="true">✦</span>
+</div>
 <header class="site-header">
+  <div class="holiday-lights" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
   <div class="container header-inner">
     <a href="{% url 'catalog:home' %}" class="logo">
       <img src="{% static 'img/logo.png' %}" alt="El Guri Mates" class="logo-img">
@@ -46,6 +52,7 @@
 </main>
 
 <footer class="site-footer">
+  <div class="holiday-footer"><span aria-hidden="true">✦</span> Que nunca falten los buenos momentos <span aria-hidden="true">✦</span></div>
   <div class="container footer-inner">
     <div>
       <img src="{% static 'img/logo.png' %}" alt="El Guri Mates" class="logo-img logo-img-footer">

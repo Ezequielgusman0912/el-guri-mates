@@ -9,10 +9,13 @@
     {% endfor %}
   </div>
   <div class="hero-overlay"></div>
+  <div class="holiday-ornaments" aria-hidden="true">
+    <span></span><span></span><span></span><span></span>
+  </div>
   <div class="container hero-inner">
-    <p class="hero-eyebrow">El Guri Mates · Córdoba</p>
+    <p class="hero-eyebrow"><span aria-hidden="true">✦</span> Navidad en El Guri <span aria-hidden="true">✦</span></p>
     <h1>Mates artesanales y todo para tu ronda</h1>
-    <p class="hero-subtitle">Mates, bombillas, termos y yerbas, con envíos a todo el país.</p>
+    <p class="hero-subtitle">Esta Navidad, regalá momentos para compartir. Mates, bombillas, termos y yerbas con envíos a todo el país.</p>
     <div class="hero-actions">
       <a href="#categorias" class="btn btn-accent">Ver productos</a>
       <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-outline-light">Consultar por WhatsApp</a>
@@ -39,6 +42,18 @@
       <span><strong>Mates artesanales</strong> de Córdoba</span>
     </li>
   </ul>
+</section>
+
+<section class="holiday-gifts">
+  <div class="container holiday-gifts-inner">
+    <div class="holiday-gift-illustration" aria-hidden="true"><span></span></div>
+    <div class="holiday-gifts-copy">
+      <p>UNA NAVIDAD BIEN MATERA</p>
+      <h2>Un regalo para cada ronda</h2>
+      <span>Encontrá algo especial para compartir estas fiestas.</span>
+    </div>
+    <a href="#categorias" class="btn holiday-gifts-link">Elegir regalos <span aria-hidden="true">→</span></a>
+  </div>
 </section>
 
 <section id="categorias" class="categories" style="--categories-bg: url('{% static 'img/categories/yerbas.jpeg' %}');">

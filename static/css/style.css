@@ -37,6 +37,183 @@ a { color: inherit; text-decoration: none; }
 
 /* Header */
 
+.holiday-banner {
+  padding: 9px 16px;
+  background: #8c2934;
+  color: #fff8ec;
+  text-align: center;
+  font-size: .8rem;
+  font-weight: 600;
+  border-bottom: 3px solid #d5ad5c;
+}
+
+.holiday-banner span { color: #f2d478; padding: 0 6px; }
+
+.holiday-lights {
+  height: 20px;
+  display: flex;
+  justify-content: space-around;
+  background: #163a33;
+  pointer-events: none;
+}
+
+.holiday-lights span {
+  position: relative;
+  width: 10px;
+  height: 13px;
+  flex: 0 0 10px;
+  margin-top: 4px;
+  border-radius: 50% 50% 45% 45%;
+  background: #f2d478;
+  box-shadow: 0 0 7px #f2d478;
+}
+
+.holiday-lights span::before {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 4px;
+  top: -4px;
+  left: 2px;
+  background: #b7ad88;
+}
+
+.holiday-lights span:nth-child(3n + 2) { background: #e77a77; box-shadow: 0 0 7px #e77a77; }
+.holiday-lights span:nth-child(3n) { background: #a4d6b7; box-shadow: 0 0 7px #a4d6b7; }
+
+.holiday-footer {
+  padding: 18px 16px;
+  background: #8c2934;
+  color: var(--color-accent);
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+}
+
+.holiday-footer span { padding: 0 10px; }
+.hero-eyebrow span { color: #f2d478; }
+
+.holiday-ornaments {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.holiday-ornaments span {
+  position: absolute;
+  top: 65px;
+  left: 6%;
+  width: 60px;
+  height: 60px;
+  border: 2px solid rgba(255, 235, 190, .7);
+  border-radius: 50%;
+  background: #a6333e;
+  box-shadow: inset -10px -10px 0 rgba(68, 13, 20, .2), 0 8px 20px rgba(0, 0, 0, .2);
+}
+
+.holiday-ornaments span::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  height: 100px;
+  border-left: 2px solid #e8cc8a;
+}
+
+.holiday-ornaments span::after {
+  content: '✦';
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #f6df9e;
+  font-size: 1.7rem;
+}
+
+.holiday-ornaments span:nth-child(2) { top: 145px; left: 13%; width: 38px; height: 38px; background: #c7a355; }
+.holiday-ornaments span:nth-child(3) { top: 80px; left: auto; right: 7%; background: #c7a355; }
+.holiday-ornaments span:nth-child(4) { top: 165px; left: auto; right: 14%; width: 38px; height: 38px; }
+
+.holiday-gifts {
+  background: #8c2934;
+  color: #fff8ec;
+  border-top: 5px solid #d5ad5c;
+  border-bottom: 5px solid #d5ad5c;
+}
+
+.holiday-gifts-inner {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding-top: 30px;
+  padding-bottom: 30px;
+}
+
+.holiday-gifts-copy { flex: 1; }
+.holiday-gifts-copy p { margin: 0 0 5px; color: #f2d478; font-size: .75rem; font-weight: 600; }
+.holiday-gifts-copy h2 { margin: 0 0 4px; font-size: 1.8rem; }
+.holiday-gifts-copy > span { font-size: .9rem; }
+.holiday-gifts-link { flex: none; background: #f2d478; color: #163a33; }
+
+.holiday-gift-illustration {
+  position: relative;
+  flex: 0 0 74px;
+  height: 62px;
+  margin-top: 14px;
+  background: #f2d478;
+  border-radius: 3px;
+}
+
+.holiday-gift-illustration::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -5px;
+  width: 84px;
+  height: 15px;
+  border-radius: 3px;
+  background: #ffe4a0;
+}
+
+.holiday-gift-illustration::after {
+  content: '';
+  position: absolute;
+  top: -10px;
+  bottom: 0;
+  left: 30px;
+  width: 14px;
+  background: #1c4a41;
+}
+
+.holiday-gift-illustration span::before,
+.holiday-gift-illustration span::after {
+  content: '';
+  position: absolute;
+  top: -27px;
+  left: 13px;
+  width: 24px;
+  height: 16px;
+  border: 5px solid #f2d478;
+  border-radius: 50% 50% 0 50%;
+  transform: rotate(20deg);
+}
+
+.holiday-gift-illustration span::after { left: 37px; transform: scaleX(-1) rotate(20deg); }
+
+@media (max-width: 600px) {
+  .holiday-ornaments span { top: 28px; left: 3%; width: 36px; height: 36px; }
+  .holiday-ornaments span:nth-child(3) { top: 28px; right: 3%; }
+  .holiday-ornaments span:nth-child(2),
+  .holiday-ornaments span:nth-child(4) { display: none; }
+  .holiday-ornaments span::after { font-size: 1rem; }
+  .holiday-gifts-inner { flex-wrap: wrap; gap: 18px; }
+  .holiday-gifts-copy { flex: 1 1 190px; }
+  .holiday-gifts-copy h2 { font-size: 1.45rem; }
+  .holiday-gifts-link { margin-left: 92px; }
+}
+
 .site-header {
   background: var(--color-bg-dark);
   color: var(--color-text-light);
