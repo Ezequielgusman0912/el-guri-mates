@@ -62,13 +62,18 @@
 
   .wheel-wrap { position: relative; width: min(100%, 360px); margin: 0 auto; aspect-ratio: 1; }
   .wheel-wrap svg { display: block; width: 100%; height: 100%; overflow: visible; }
-  .wheel { transform-origin: 0 0; transition: transform 6s cubic-bezier(.12, .65, .08, 1); }
+  .wheel { transform-origin: 0 0; will-change: transform; }
   .wheel text { font-family: var(--body); font-weight: 600; text-anchor: middle; }
   .wheel .label { font-size: 8.2px; }
   .wheel .emoji { font-size: 14px; }
   .rim-bulbs circle { animation: glow 1.6s ease-in-out infinite; }
   .rim-bulbs circle:nth-child(odd) { animation-delay: -.8s; }
-  .pointer { filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
+  .seg-glow { fill: #fff; opacity: 0; pointer-events: none; }
+  .seg-glow.is-winner { animation: winner 1.8s ease-in-out forwards; }
+  .peg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .45)); }
+  /* La flecha gira desde el tornillo de arriba: cada palito que pasa la empuja y rebota. */
+  .pointer { transform-box: view-box; transform-origin: 0 -107px; filter: drop-shadow(0 3px 3px rgba(0, 0, 0, .35)); }
+  .pointer.flick { animation: flick .18s ease-out; }
 
   .btn {
     display: block; width: 100%; margin: 0 0 12px; padding: 15px 22px;
@@ -83,24 +88,43 @@
   .error { margin: 12px 0 0; color: #ffd2cf; font-size: .9rem; }
 
   .result {
-    position: relative; margin-top: 26px; padding: 26px 22px 14px;
-    background: var(--cream); color: var(--text); border-radius: 20px;
+    position: relative; margin-top: 40px; padding: 0 20px 12px;
+    background: var(--cream); color: var(--text); border-radius: 22px;
     border: 3px solid var(--gold-2); box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
   }
   .result.is-new { animation: pop .55s cubic-bezier(.2, 1.4, .4, 1) both; }
-  .result-eyebrow { margin: 0; color: var(--red); font-size: .72rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
-  .result-emoji { font-size: 3rem; line-height: 1.2; margin: 4px 0; }
-  .result h2 { margin: 0 0 10px; font-family: var(--display); font-size: 1.65rem; line-height: 1.15; color: var(--green); }
-  .result-headline { font-weight: 600; }
-  .result p { margin: 0 0 10px; }
-  .result-code {
-    display: grid; gap: 2px; margin: 16px 0 12px; padding: 12px; border-radius: 14px;
-    background: var(--green); color: var(--cream);
+  .result p { margin: 0; }
+  .result-ribbon {
+    display: inline-block; position: relative; top: -24px; margin-bottom: -20px; padding: 6px 30px 8px;
+    background: linear-gradient(#b73b47, #8c2934); color: #fff8ec; border: 2px solid var(--gold);
+    border-radius: 12px; font: 800 2rem/1.1 var(--display); letter-spacing: .5px;
+    box-shadow: 0 8px 18px rgba(80, 10, 20, .35); transform: rotate(-2deg);
   }
-  .result-code span { font-size: .7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
-  .result-code strong { font-size: 1.6rem; letter-spacing: 3px; }
+  .result-burst { position: relative; width: 132px; height: 132px; margin: 0 auto; display: grid; place-items: center; }
+  .result-burst::before {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    background: repeating-conic-gradient(rgba(242, 212, 120, .85) 0 9deg, transparent 9deg 22.5deg);
+    -webkit-mask: radial-gradient(circle, #000 30%, transparent 70%);
+    mask: radial-gradient(circle, #000 30%, transparent 70%);
+    animation: rays 14s linear infinite;
+  }
+  .result-burst span { position: relative; font-size: 4rem; line-height: 1; animation: bob 2.4s ease-in-out infinite; }
+  .result-name { color: var(--red); font-size: .72rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; }
+  .result-big { margin-top: 4px !important; font: 800 4.4rem/1 var(--display); color: var(--green); }
+  .result-big.is-long { font-size: 2.6rem; line-height: 1.05; }
+  .result-sub { margin: 4px 0 12px !important; font-size: 1.15rem; font-weight: 600; }
+  .result-extras { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .result-extras li { padding: 4px 12px; border-radius: 999px; background: #f4e2a6; color: var(--green); font-size: .85rem; font-weight: 600; }
+  .result-cond { margin-bottom: 4px !important; color: #5d6a63; font-size: .88rem; }
+  .result-cond.is-urgent { color: var(--red); font-weight: 600; }
+  .result-code {
+    display: flex; justify-content: center; align-items: baseline; gap: 10px; flex-wrap: wrap;
+    margin: 14px 0 8px; padding: 10px 14px; border-radius: 14px; background: var(--green); color: var(--cream);
+  }
+  .result-code span { font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+  .result-code strong { font-size: 1.35rem; letter-spacing: 2px; }
   .result-code small { font-size: .75rem; opacity: .75; }
-  .result-how { font-size: .9rem; font-weight: 600; }
+  .result-how { margin-bottom: 12px !important; font-size: .9rem; font-weight: 600; }
   .btn-whatsapp { background: #25d366; color: #fff; }
   .btn-link { background: transparent; color: var(--green); text-decoration: underline; padding: 6px; font-size: .9rem; font-weight: 500; }
 
@@ -112,11 +136,14 @@
 
   @keyframes glow { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
   @keyframes pop { from { opacity: 0; transform: translateY(24px) scale(.94); } to { opacity: 1; transform: none; } }
+  @keyframes flick { 0% { transform: rotate(0); } 25% { transform: rotate(-26deg); } 100% { transform: rotate(0); } }
+  @keyframes winner { 0%, 30%, 60% { opacity: 0; } 15%, 45%, 75% { opacity: .45; } 100% { opacity: .2; } }
+  @keyframes rays { to { transform: rotate(360deg); } }
+  @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
   @keyframes fall { to { transform: translate3d(var(--dx), 110vh, 0) rotate(var(--rot)); } }
 
   @media (prefers-reduced-motion: reduce) {
-    .wheel { transition-duration: 1.5s; }
-    .lights span::after, .rim-bulbs circle, .result.is-new { animation: none; }
+    .lights span::after, .rim-bulbs circle, .result.is-new, .result-burst::before, .result-burst span, .pointer.flick { animation: none; }
     .confetti { display: none; }
   }
 </style>
@@ -136,11 +163,21 @@
       <circle r="102" fill="none" stroke="#d5ad5c" stroke-width="6"/>
       <g class="wheel" id="wheel"{% if result %} style="transform: rotate({{ result.rest_angle }}deg)"{% endif %}>
         {% for seg in segments %}
-        <path d="{{ seg.path }}" fill="{{ seg.fill }}" stroke="#d5ad5c" stroke-width="1"/>
+        <path d="{{ seg.path }}" fill="{{ seg.fill }}"/>
+        <path class="seg-glow{% if result and forloop.counter0 == result.index %} is-winner{% endif %}" d="{{ seg.path }}" data-index="{{ forloop.counter0 }}"/>
         <g transform="rotate({{ seg.rotate }})" fill="{{ seg.ink }}">
           <text class="emoji" y="-72">{{ seg.prize.emoji }}</text>
           <text class="label" y="-54">{{ seg.prize.label.0 }}</text>
           <text class="label" y="-44">{{ seg.prize.label.1 }}</text>
+        </g>
+        {% endfor %}
+        {% for seg in segments %}
+        <g transform="rotate({{ seg.peg_rotate }})">
+          <line y1="-22" y2="-96" stroke="#d5ad5c" stroke-width="2"/>
+          <g class="peg" transform="translate(0 -91)">
+            <circle r="3.6" fill="#b9bfc4" stroke="#6d7479" stroke-width=".8"/>
+            <circle r="1.3" cx="-1" cy="-1" fill="#fff"/>
+          </g>
         </g>
         {% endfor %}
       </g>
@@ -153,7 +190,11 @@
       <clipPath id="hub"><circle r="22"/></clipPath>
       <image href="{% static 'img/logo-square.png' %}" x="-24" y="-24" width="48" height="48" clip-path="url(#hub)" preserveAspectRatio="xMidYMid slice"/>
       <circle r="22" fill="none" stroke="#d5ad5c" stroke-width="3"/>
-      <path class="pointer" d="M-11 -112 H11 L0 -88 Z" fill="#f2d478" stroke="#163a33" stroke-width="2" stroke-linejoin="round"/>
+      <g class="pointer" id="pointer">
+        <path d="M-11 -110 Q0 -120 11 -110 L2.2 -84 Q0 -80 -2.2 -84 Z" fill="#f2d478" stroke="#163a33" stroke-width="2" stroke-linejoin="round"/>
+        <circle cy="-107" r="3.2" fill="#163a33"/>
+        <circle cy="-107" r="1.2" fill="#f2d478"/>
+      </g>
     </svg>
   </div>
 
@@ -199,8 +240,55 @@
     setTimeout(function () { box.remove(); }, 5000);
   }
 
+  var pointer = document.getElementById('pointer');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var audio = null;
+
+  // "Tic" corto cada vez que un palito pasa por la flecha.
+  function tick() {
+    pointer.classList.remove('flick');
+    pointer.getBoundingClientRect();
+    pointer.classList.add('flick');
+    if (navigator.vibrate) navigator.vibrate(6);
+    if (!audio) return;
+    var now = audio.currentTime;
+    var osc = audio.createOscillator();
+    var gain = audio.createGain();
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(1500, now);
+    osc.frequency.exponentialRampToValueAtTime(700, now + .03);
+    gain.gain.setValueAtTime(.12, now);
+    gain.gain.exponentialRampToValueAtTime(.001, now + .045);
+    osc.connect(gain);
+    gain.connect(audio.destination);
+    osc.start(now);
+    osc.stop(now + .05);
+  }
+
+  // Gira la rueda frenando de a poco (easeOutQuart) y avisa cada palito que cruza la flecha.
+  function spin(target, done) {
+    var duration = reduceMotion ? 1500 : 7000;
+    var start = null;
+    var lastPeg = Math.floor((0 - SEGMENT / 2 + 4) / SEGMENT);
+    function frame(now) {
+      if (start === null) start = now;
+      var t = Math.min((now - start) / duration, 1);
+      var angle = target * (1 - Math.pow(1 - t, 4));
+      wheel.style.transform = 'rotate(' + angle + 'deg)';
+      var peg = Math.floor((angle - SEGMENT / 2 + 4) / SEGMENT);
+      if (peg !== lastPeg && !reduceMotion) tick();
+      lastPeg = peg;
+      if (t < 1) requestAnimationFrame(frame); else done();
+    }
+    requestAnimationFrame(frame);
+  }
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
+    try {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx && !audio) audio = new AudioCtx();
+    } catch (e) { audio = null; }
     button.disabled = true;
     button.textContent = 'Girando…';
     error.hidden = true;
@@ -216,22 +304,19 @@
       if (!response.ok) throw new Error(response.status);
       return response.json();
     }).then(function (data) {
-      var jitter = (Math.random() - .5) * (SEGMENT - 16);
-      var target = 360 * 7 + (360 - data.index * SEGMENT) % 360 + jitter;
-      var shown = false;
-      function show() {
-        if (shown) return;
-        shown = true;
-        slot.innerHTML = data.html;
-        slot.firstElementChild.classList.add('is-new');
-        document.querySelector('h1').textContent = '¡Ganaste!';
-        document.querySelector('.lead').textContent = 'Este es tu premio de Navidad.';
-        confetti();
-        slot.firstElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      wheel.addEventListener('transitionend', show, { once: true });
-      setTimeout(show, 6800);
-      requestAnimationFrame(function () { wheel.style.transform = 'rotate(' + target + 'deg)'; });
+      var target = 360 * 7 + (360 - data.index * SEGMENT) % 360 + (Math.random() - .5) * (SEGMENT - 16);
+      spin(target, function () {
+        var glow = wheel.querySelector('.seg-glow[data-index="' + data.index + '"]');
+        if (glow) glow.classList.add('is-winner');
+        setTimeout(function () {
+          slot.innerHTML = data.html;
+          slot.firstElementChild.classList.add('is-new');
+          document.querySelector('h1').textContent = '¡Felicitaciones!';
+          document.querySelector('.lead').textContent = 'Este es tu premio de Navidad.';
+          confetti();
+          slot.firstElementChild.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 700);
+      });
     }).catch(function () {
       button.disabled = false;
       button.textContent = 'Girar la ruleta';
