@@ -1,0 +1,15 @@
+<section class="result" aria-live="polite">
+  <p class="result-eyebrow">Tu premio</p>
+  <div class="result-emoji" aria-hidden="true">{{ result.prize.emoji }}</div>
+  <h2>{{ result.prize.name }}</h2>
+  <p class="result-headline">{{ result.prize.headline }}</p>
+  {% for paragraph in result.body %}<p>{{ paragraph }}</p>{% endfor %}
+  <div class="result-code">
+    <span>Código</span>
+    <strong>{{ result.code }}</strong>
+    <small>{{ result.spun_at|date:"d/m/Y H:i" }} hs</small>
+  </div>
+  <p class="result-how">Mostrá esta pantalla en el puesto de El Guri Mates para usar tu premio.</p>
+  <a class="btn btn-whatsapp" href="{{ result.claim_url }}" target="_blank" rel="noopener">Guardar mi premio por WhatsApp</a>
+  <a class="btn btn-link" href="{% url 'catalog:home' %}">Ver la tienda</a>
+</section>
